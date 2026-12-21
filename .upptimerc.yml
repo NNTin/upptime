@@ -21,6 +21,12 @@ sites:
   - name: ao
     url: https://ao.nntin.xyz/api/v1/identity
     __dangerous__body_down_if_text_missing: '"hostId"'
+  - name: Grafana
+    url: https://grafana.nntin.xyz/api/health
+    __dangerous__body_down_if_text_missing: '"database"'
+  # Answers 200 only while Prometheus delivers alerts to Alertmanager.
+  - name: Alerting
+    url: https://grafana.nntin.xyz/alerting-health
 
 # Repository secrets the workflows may read. A name added here must also be added
 # to SECRETS_CONTEXT in .github/workflows.
