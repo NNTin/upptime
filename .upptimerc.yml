@@ -1,31 +1,45 @@
-# Change these first
-owner: upptime # Your GitHub organization or username, where this repository lives
-repo: upptime # The name of this repository
+# Docs: https://upptime.js.org/docs/configuration
+owner: NNTin
+repo: upptime
 
+# This repository is public, and so are these addresses and their outage history.
+# Every address must answer 200 without a login.
 sites:
-  - name: Google
-    url: https://www.google.com
-  - name: Wikipedia
-    url: https://en.wikipedia.org
-  - name: Hacker News
-    url: https://news.ycombinator.com
-  - name: Secret Site
-    url: $SECRET_SITE
+  - name: Authentik
+    url: https://auth.nntin.xyz/-/health/live/
+  - name: Headlamp
+    url: https://headlamp.nntin.xyz
+  - name: CanFactory
+    url: https://canfactory.nntin.xyz/api/health
+    __dangerous__body_down_if_text_missing: '"ready":true'
+  - name: CanFactory preview
+    url: https://canfactory-preview.nntin.xyz/api/health
+    __dangerous__body_down_if_text_missing: '"ready":true'
+  - name: KiPrint preview
+    url: https://kiprint-preview.nntin.xyz/healthz
+    __dangerous__body_down_if_text_missing: '"status":"ok"'
+  - name: ao
+    url: https://ao.nntin.xyz/api/v1/identity
+    __dangerous__body_down_if_text_missing: '"hostId"'
+
+# Repository secrets the workflows may read. A name added here must also be added
+# to SECRETS_CONTEXT in .github/workflows.
+secrets:
+  - NOTIFICATION_DISCORD_WEBHOOK_URL
+
+# These need admin rights, which the workflow token does not have.
+skipDescriptionUpdate: true
+skipTopicsUpdate: true
+skipHomepageUpdate: true
 
 status-website:
-  # Add your custom domain name, or remove the `cname` line if you don't have a domain
-  # Uncomment the `baseUrl` line if you don't have a custom domain and add your repo name there
-  cname: demo.upptime.js.org
-  # baseUrl: /your-repo-name
-  logoUrl: https://raw.githubusercontent.com/upptime/upptime.js.org/master/static/img/icon.svg
-  name: Upptime
-  introTitle: "**Upptime** is the open-source uptime monitor and status page, powered entirely by GitHub."
-  introMessage: This is a sample status page which uses **real-time** data from our [GitHub repository](https://github.com/upptime/upptime). No server required — just GitHub Actions, Issues, and Pages. [**Get your own for free**](https://github.com/upptime/upptime)
+  baseUrl: /upptime
+  logoUrl: https://raw.githubusercontent.com/NNTin/upptime/master/assets/upptime-icon.svg
+  name: nntin.xyz status
+  introTitle: "Status of the services on nntin.xyz"
+  introMessage: Checked from GitHub, outside the server, so an outage of the whole server shows up here too.
   navbar:
     - title: Status
-      href: /
+      href: /upptime/
     - title: GitHub
       href: https://github.com/$OWNER/$REPO
-
-# Upptime also supports notifications, assigning issues, and more
-# See https://upptime.js.org/docs/configuration
