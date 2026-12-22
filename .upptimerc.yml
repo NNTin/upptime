@@ -18,6 +18,12 @@ sites:
   - name: KiPrint preview
     url: https://kiprint-preview.nntin.xyz/healthz
     __dangerous__body_down_if_text_missing: '"status":"ok"'
+  - name: my-home
+    url: https://home.nntin.xyz/api/health/live
+    __dangerous__body_down_if_text_missing: '"status":"ok"'
+  - name: my-home staging
+    url: https://home-staging.nntin.xyz/api/health/live
+    __dangerous__body_down_if_text_missing: '"status":"ok"'
   - name: ao
     url: https://ao.nntin.xyz/api/v1/identity
     __dangerous__body_down_if_text_missing: '"hostId"'
