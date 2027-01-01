@@ -30,6 +30,12 @@ sites:
   - name: Grafana
     url: https://grafana.nntin.xyz/api/health
     __dangerous__body_down_if_text_missing: '"database"'
+  - name: LiteLLM
+    url: https://litellm.nntin.xyz/health/liveliness
+    __dangerous__body_down_if_text_missing: "I'm alive!"
+  - name: Open WebUI
+    url: https://webui.nntin.xyz/health
+    __dangerous__body_down_if_text_missing: '"status":true'
   # Answers 200 only while Prometheus delivers alerts to Alertmanager.
   - name: Alerting
     url: https://grafana.nntin.xyz/alerting-health
